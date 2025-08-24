@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neon Brawler — Phaser</title>
+  <style>
+    :root{--bg:#08091a;--ink:#f0f3ff;--panel:#12122a}
+    html,body{height:100%}
+    body{margin:0;display:grid;place-items:center;background:var(--bg);color:var(--ink);
+         font-family:system-ui,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif}
+    .wrap{width:960px;max-width:calc(100vw - 24px)}
+    .top{display:flex;align-items:center;justify-content:space-between;margin:16px 0}
+    .hud{display:flex;gap:10px;align-items:center}
+    .tag{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06);
+         box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-weight:700}
+    .bar{width:200px;height:12px;border-radius:999px;background:#2a2a3f;position:relative;overflow:hidden}
+    .bar>span{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#00f5d4,#f15bb5);}
+    canvas{border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.06)}
+    .btn{border:0;padding:10px 14px;border-radius:12px;background:var(--panel);color:var(--ink);cursor:pointer;font-weight:700}
+    .btn:hover{filter:brightness(1.05)}
+    .help{opacity:.85;font-size:14px;margin:10px 2px 18px}
+    .kbd{padding:2px 6px;border-radius:6px;background:#111827;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="title"><strong>Neon Brawler — Phaser</strong></div>
+      <div class="hud">
+        <div class="bar"><span id="hpFill" style="width:100%"></span></div>
+        <div class="tag" id="scoreTag">Score: 0</div>
+        <button class="btn" id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.min.js"></script>
+    <canvas id="game" width="960" height="540"></canvas>
+    <script type="module" src="./src/main.js"></script>
+
+    <div class="help">
+      Move: <span class="kbd">A/D</span> or <span class="kbd">←/→</span> &nbsp;|&nbsp;
+      Lane: <span class="kbd">W/S</span> or <span class="kbd">↑/↓</span> &nbsp;|&nbsp;
+      Jump: <span class="kbd">Space</span> &nbsp;|&nbsp;
+      Attack: <span class="kbd">J</span> (punch), <span class="kbd">K</span> (kick)
+    </div>
+  </div>
+
+  <script>
+    // HUD + prevent page scrolling on game keys
+    const hpFill = document.getElementById('hpFill');
+    const scoreTag = document.getElementById('scoreTag');
+    document.getElementById('resetBtn').addEventListener('click', () => window.__RESET__ && window.__RESET__());
+    window.__HUD__ = {
+      setHP: (ratio)=> hpFill.style.width = Math.max(0, Math.min(1, ratio))*100 + '%',
+      setScore: (n)=> scoreTag.textContent = 'Score: ' + n
+    };
+    addEventListener('keydown', e => {
+      if (['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();
+    }, {passive:false});
+  </script>
+</body>
+</html>
